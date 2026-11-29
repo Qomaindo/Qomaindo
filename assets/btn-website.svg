@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="113" height="40" viewBox="0 0 113 40" role="img" aria-label="Website">
+<title>Website</title>
+<style>
+  .sans{font-family:'Inter','Segoe UI',-apple-system,BlinkMacSystemFont,'Noto Sans',Helvetica,Arial,sans-serif}
+  .mono{font-family:'Geist Mono',ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
+  @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+  @keyframes pulse{0%,100%{opacity:.25}50%{opacity:.7}}
+  .cursor{animation:blink 1.1s steps(1) infinite}
+  .halo{animation:pulse 2.6s ease-in-out infinite}
+  @media (prefers-reduced-motion:reduce){.cursor,.halo{animation:none}}
+</style>
+<defs>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".045"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+  <radialGradient id="glowG" cx=".12" cy="0" r=".9"><stop offset="0" stop-color="#3fb950" stop-opacity=".16"/><stop offset="1" stop-color="#3fb950" stop-opacity="0"/></radialGradient>
+  <radialGradient id="glowC" cx=".95" cy="1" r=".8"><stop offset="0" stop-color="#38bdf8" stop-opacity=".12"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>
+</defs>
+<rect x=".5" y=".5" width="112" height="39" rx="8" fill="#238636" stroke="#2ea043"/><rect x="1" y="1" width="111" height="18" rx="7" fill="url(#sheen)"/><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.93 8ZM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96ZM4.26 14a8.2 8.2 0 0 1 0-4h3.38a16.5 16.5 0 0 0 0 4H4.26Zm.81 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.99 7.99 0 0 1 5.07 16Zm2.95-8H5.07A7.99 7.99 0 0 1 9.4 4.44C8.8 5.55 8.34 6.75 8.02 8ZM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96ZM14.34 14H9.66a14.7 14.7 0 0 1 0-4h4.68a14.6 14.6 0 0 1 0 4Zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56ZM16.36 14a16.5 16.5 0 0 0 0-4h3.38a8.2 8.2 0 0 1 0 4h-3.38Z" transform="translate(16 12) scale(0.6666666666666666)" fill="#ffffff"/><text x="40" y="25" class="sans" font-size="13.5" font-weight="600" fill="#ffffff">Website</text>
+</svg>
