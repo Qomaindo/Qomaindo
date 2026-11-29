@@ -288,10 +288,11 @@ function glancePanel(metrics, distribution, badge) {
 }
 
 function sectionTitle(name, label, right = '') {
-  const height = 40;
-  let body = icon(name, 2, 10, 18, C.muted);
-  body += text(30, 25, label, { size: 17, weight: 650, fill: C.text });
-  if (right) body += text(W - 2, 25, right, { size: 12.5, weight: 600, fill: C.cyanDeep, anchor: 'end' });
+  const height = 52;
+  let body = panel(0, 0, W, height, { r: 10 });
+  body += icon(name, 20, 17, 18, C.muted);
+  body += text(48, 32, label, { size: 17, weight: 650, fill: C.text });
+  if (right) body += text(W - 20, 32, right, { size: 12.5, weight: 600, fill: C.cyanDeep, anchor: 'end' });
   return svg(height, body, label);
 }
 
