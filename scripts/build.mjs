@@ -4,6 +4,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SOURCE = process.argv[2] || 'https://qomaindo.com/assets/data/profile.generated.json';
@@ -517,5 +518,7 @@ ${pairs.join('\n\n')}
   ${buttons.join('\n  ')}
 </p>
 `;
-await writeFile(path.join(root, 'README.md'), readme);
+// Version each image by its content so GitHub's image proxy picks up changes at once.
+const versioned = readme.replace(/assets\/([\w-]+\.svg)/g, (match, file) => files.has(file) ? `${match}?v=${createHash('sha1').update(files.get(file)).digest('hex').slice(0, 8)}` : match);
+await writeFile(path.join(root, 'README.md'), versioned);
 console.log(`Built README.md and ${files.size} SVG panels from ${SOURCE}`);
