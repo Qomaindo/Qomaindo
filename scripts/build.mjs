@@ -11,11 +11,23 @@ const SOURCE = process.argv[2] || 'https://qomaindo.com/assets/data/profile.gene
 const OUT = path.join(root, 'assets');
 
 // ---------- design tokens (DevPulse Dark)
-const C = {
-  canvas: '#0d1117', surface: '#161b22', raised: '#1c2430', raised2: '#21262d', border: '#30363d', borderSoft: '#262d36',
-  text: '#f0f6fc', body: '#c9d1d9', muted: '#8b949e', faint: '#6e7681',
-  green: '#3fb950', greenSoft: '#6fdd78', cyan: '#7bd0ff', cyanDeep: '#38bdf8', blue: '#2f81f7', violet: '#ddb7ff', violetDeep: '#a855f7',
+// Each panel is rendered once per theme; the README swaps them with <picture> and GitHub's theme.
+const THEMES = {
+  dark: {
+    canvas: '#0d1117', surface: '#161b22', raised: '#1c2430', raised2: '#21262d', border: '#30363d', borderSoft: '#262d36',
+    text: '#f0f6fc', body: '#c9d1d9', muted: '#8b949e', faint: '#6e7681', chip: '#ffffff08',
+    green: '#3fb950', greenSoft: '#6fdd78', cyan: '#7bd0ff', cyanDeep: '#38bdf8', blue: '#2f81f7', violet: '#ddb7ff', violetDeep: '#a855f7',
+  },
+  light: {
+    canvas: '#ffffff', surface: '#ffffff', raised: '#f6f8fa', raised2: '#f6f8fa', border: '#d0d7de', borderSoft: '#d8dee4',
+    text: '#1f2328', body: '#31373d', muted: '#59636e', faint: '#6e7781', chip: '#ffffff',
+    green: '#1a7f37', greenSoft: '#1a7f37', cyan: '#0969da', cyanDeep: '#0969da', blue: '#0550ae', violet: '#8250df', violetDeep: '#8250df',
+  },
 };
+const C = {
+  ...THEMES.dark,
+};
+const tone = (color) => C[color] || color;
 const SANS = "'Inter','Segoe UI',-apple-system,BlinkMacSystemFont,'Noto Sans',Helvetica,Arial,sans-serif";
 const MONO = "'Geist Mono',ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace";
 const W = 840;
@@ -214,7 +226,7 @@ function stackPanel(groups, version) {
   const layout = (items, width) => {
     const placed = []; let x = 0; let y = 0;
     for (const item of items) {
-      const chip = pill(0, 0, item.label, { size: 11.5, color: C.body, fill: '#ffffff08', stroke: C.borderSoft, dot: item.color, height: 24, pad: 9 });
+      const chip = pill(0, 0, item.label, { size: 11.5, color: C.body, fill: C.chip, stroke: C.borderSoft, dot: item.color, height: 24, pad: 9 });
       if (x && x + chip.w > width) { x = 0; y += 30; }
       placed.push({ item, x, y });
       x += chip.w + 8;
@@ -236,7 +248,7 @@ function stackPanel(groups, version) {
     let out = `<rect x="${x + 0.5}" y="${y + 0.5}" width="${box.width - 1}" height="${h - 1}" rx="10" fill="${C.raised}" stroke="${C.borderSoft}"/>`;
     out += text(x + 14, y + 26, box.title, { size: 13, weight: 600, fill: C.text });
     for (const { item, x: cx, y: cy } of box.placed) {
-      out += pill(x + 14 + cx, y + 40 + cy, item.label, { size: 11.5, color: C.body, fill: '#ffffff08', stroke: C.borderSoft, dot: item.color, height: 24, pad: 9 }).body;
+      out += pill(x + 14 + cx, y + 40 + cy, item.label, { size: 11.5, color: C.body, fill: C.chip, stroke: C.borderSoft, dot: item.color, height: 24, pad: 9 }).body;
     }
     return out;
   };
@@ -262,7 +274,7 @@ function glancePanel(metrics, distribution, badge) {
     const x = 20 + (i % 2) * (cellW + 10); const y = 56 + Math.floor(i / 2) * 84;
     body += `<rect x="${x + 0.5}" y="${y + 0.5}" width="${cellW - 1}" height="73" rx="9" fill="${C.raised}" stroke="${C.borderSoft}"/>`;
     body += text(x + 14, y + 23, metric.label, { size: 11.5, fill: C.muted });
-    body += text(x + 14, y + 57, metric.value, { size: 28, weight: 750, fill: metric.color, spacing: -0.6 });
+    body += text(x + 14, y + 57, metric.value, { size: 28, weight: 750, fill: tone(metric.color), spacing: -0.6 });
   });
   // right: distribution
   const x0 = colW + 16;
@@ -274,13 +286,13 @@ function glancePanel(metrics, distribution, badge) {
   body += `<clipPath id="bar"><rect x="${x0 + 20}" y="82" width="${barW}" height="10" rx="5"/></clipPath><g clip-path="url(#bar)"><rect x="${x0 + 20}" y="82" width="${barW}" height="10" fill="${C.raised2}"/>`;
   distribution.items.forEach((item, i) => {
     const w = barW * item.share;
-    body += `<rect x="${bx.toFixed(1)}" y="82" width="${(w + (i < distribution.items.length - 1 ? 0.6 : 0)).toFixed(1)}" height="10" fill="${item.color}"/>`;
+    body += `<rect x="${bx.toFixed(1)}" y="82" width="${(w + (i < distribution.items.length - 1 ? 0.6 : 0)).toFixed(1)}" height="10" fill="${tone(item.color)}"/>`;
     bx += w;
   });
   body += '</g>';
   distribution.items.forEach((item, i) => {
     const lx = x0 + 20 + (i % 2) * (barW / 2 + 8); const ly = 132 + Math.floor(i / 2) * 30;
-    body += `<circle cx="${lx + 5}" cy="${ly - 4}" r="5" fill="${item.color}"/>`;
+    body += `<circle cx="${lx + 5}" cy="${ly - 4}" r="5" fill="${tone(item.color)}"/>`;
     body += text(lx + 17, ly, item.label, { size: 13, fill: C.body });
     body += text(lx + barW / 2 - 12, ly, `${Math.round(item.share * 100)}%`, { size: 12.5, fill: C.muted, mono: true, anchor: 'end' });
   });
@@ -393,10 +405,10 @@ stack.lang = order('lang'); stack.sys = order('sys'); stack.fw = order('fw');
 
 // stack distribution across shipped projects
 const FAMILIES = [
-  { label: 'Go', color: C.cyan, test: /^(go|golang|beego( framework)?)$/i },
-  { label: 'Web (HTML/CSS/JS)', color: C.greenSoft, test: /^(html|css|js|javascript|css\/js|tailwind|bootstrap|jquery)$/i },
-  { label: 'PHP', color: C.violet, test: /^(php|laravel|codeigniter|wordpress)$/i },
-  { label: 'Data & cloud', color: C.blue, test: /^(sql|nosql|postgres|postgresql|mysql|arangodb|supabase|google cloud platform|linux server|heroku|alibaba cloud)$/i },
+  { label: 'Go', color: 'cyan', test: /^(go|golang|beego( framework)?)$/i },
+  { label: 'Web (HTML/CSS/JS)', color: 'greenSoft', test: /^(html|css|js|javascript|css\/js|tailwind|bootstrap|jquery)$/i },
+  { label: 'PHP', color: 'violet', test: /^(php|laravel|codeigniter|wordpress)$/i },
+  { label: 'Data & cloud', color: 'blue', test: /^(sql|nosql|postgres|postgresql|mysql|arangodb|supabase|google cloud platform|linux server|heroku|alibaba cloud)$/i },
 ];
 const familyCounts = FAMILIES.map((family) => projects.filter((project) => list(project.techstack).some((name) => family.test.test(name))).length);
 const familyTotal = familyCounts.reduce((a, b) => a + b, 0) || 1;
@@ -408,10 +420,10 @@ const distribution = {
 
 const years = (String(d.experience || d.brief_introduction || '').match(/(\d+)\s*\+*/) || [])[1];
 const metrics = [
-  { label: 'Years shipping software', value: years ? `${years}+` : `${experience.length}`, color: C.text },
-  { label: 'Projects shipped', value: String(projects.length), color: C.greenSoft },
-  { label: 'Roles & placements', value: String(experience.length), color: C.cyan },
-  { label: 'Certificates', value: String((d.certificates || []).length), color: C.violet },
+  { label: 'Years shipping software', value: years ? `${years}+` : `${experience.length}`, color: 'text' },
+  { label: 'Projects shipped', value: String(projects.length), color: 'greenSoft' },
+  { label: 'Roles & placements', value: String(experience.length), color: 'cyan' },
+  { label: 'Certificates', value: String((d.certificates || []).length), color: 'violet' },
 ];
 
 const aiTools = (skills.find((group) => /^ai$/i.test(group.title))?.items || []).map((item) => item.name);
@@ -457,6 +469,7 @@ const timeline = experience.map((item) => {
 const now = new Date();
 const version = `v${now.getUTCFullYear()}.${String(now.getUTCMonth() + 1).padStart(2, '0')}`;
 await mkdir(OUT, { recursive: true });
+const renderPanels = () => {
 const files = new Map([
   ['hero.svg', heroPanel(d, facts)],
   ['stack.svg', stackPanel(stack, version)],
@@ -470,6 +483,14 @@ const files = new Map([
   ['btn-email.svg', button('Email', 'mail')],
 ]);
 featured.forEach((project) => files.set(`project-${slug(project.name)}.svg`, projectCard(project)));
+return files;
+};
+const files = new Map();
+for (const [theme, palette] of Object.entries(THEMES)) {
+  Object.assign(C, palette);
+  for (const [name, content] of renderPanels()) files.set(theme === 'dark' ? name : name.replace(/.svg$/, `-${theme}.svg`), content);
+}
+Object.assign(C, THEMES.dark);
 for (const [name, content] of files) await writeFile(path.join(OUT, name), content);
 
 const site = d.website || 'https://qomaindo.com';
@@ -518,7 +539,14 @@ ${pairs.join('\n\n')}
   ${buttons.join('\n  ')}
 </p>
 `;
-// Version each image by its content so GitHub's image proxy picks up changes at once.
-const versioned = readme.replace(/assets\/([\w-]+\.svg)/g, (match, file) => files.has(file) ? `${match}?v=${createHash('sha1').update(files.get(file)).digest('hex').slice(0, 8)}` : match);
+// Each image becomes a <picture>: GitHub shows the light file in its light theme and the dark one otherwise.
+// URLs are absolute and carry a content hash so GitHub's caches pick up every rebuild at once.
+const REPO = process.env.GITHUB_REPOSITORY || 'Qomaindo/Qomaindo';
+const url = (file) => `https://raw.githubusercontent.com/${REPO}/main/assets/${file}?v=${createHash('sha1').update(files.get(file)).digest('hex').slice(0, 8)}`;
+const versioned = readme.replace(/<img src="assets\/([\w-]+)\.svg"([^>]*)>/g, (match, name, rest) => {
+  const dark = `${name}.svg`; const light = `${name}-light.svg`;
+  if (!files.has(dark) || !files.has(light)) return match;
+  return `<picture><source media="(prefers-color-scheme: light)" srcset="${url(light)}"><source media="(prefers-color-scheme: dark)" srcset="${url(dark)}"><img src="${url(dark)}"${rest}></picture>`;
+});
 await writeFile(path.join(root, 'README.md'), versioned);
 console.log(`Built README.md and ${files.size} SVG panels from ${SOURCE}`);

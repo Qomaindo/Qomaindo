@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="52" viewBox="0 0 840 52" role="img" aria-label="Featured projects">
+<title>Featured projects</title>
+<style>
+  .sans{font-family:'Inter','Segoe UI',-apple-system,BlinkMacSystemFont,'Noto Sans',Helvetica,Arial,sans-serif}
+  .mono{font-family:'Geist Mono',ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
+  @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+  @keyframes pulse{0%,100%{opacity:.25}50%{opacity:.7}}
+  .cursor{animation:blink 1.1s steps(1) infinite}
+  .halo{animation:pulse 2.6s ease-in-out infinite}
+  @media (prefers-reduced-motion:reduce){.cursor,.halo{animation:none}}
+</style>
+<defs>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".045"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+  <radialGradient id="glowG" cx=".12" cy="0" r=".9"><stop offset="0" stop-color="#1a7f37" stop-opacity=".16"/><stop offset="1" stop-color="#1a7f37" stop-opacity="0"/></radialGradient>
+  <radialGradient id="glowC" cx=".95" cy="1" r=".8"><stop offset="0" stop-color="#0969da" stop-opacity=".12"/><stop offset="1" stop-color="#0969da" stop-opacity="0"/></radialGradient>
+</defs>
+<rect x="0.5" y="0.5" width="839" height="51" rx="10" fill="#ffffff" stroke="#d0d7de"/><rect x="1" y="1" width="838" height="50" rx="9" fill="url(#sheen)"/><path d="M16 9V4h1c.55 0 1-.45 1-1s-.45-1-1-1H7c-.55 0-1 .45-1 1s.45 1 1 1h1v5c0 1.66-1.34 3-3 3v2h5.97v7l1 1 1-1v-7H19v-2c-1.66 0-3-1.34-3-3Z" transform="translate(20 17) scale(0.75)" fill="#59636e"/><text x="48" y="32" class="sans" font-size="17" font-weight="650" fill="#1f2328">Featured projects</text><text x="820" y="32" class="sans" font-size="12.5" font-weight="600" fill="#0969da" text-anchor="end">12 total on qomaindo.com</text>
+</svg>
