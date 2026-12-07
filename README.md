@@ -5,7 +5,7 @@
 </p>
 
 <p>
-  <picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Qomaindo/Qomaindo/main/assets/stack-light.svg?v=526fc471"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Qomaindo/Qomaindo/main/assets/stack.svg?v=7472f1e7"><img src="https://raw.githubusercontent.com/Qomaindo/Qomaindo/main/assets/stack.svg?v=7472f1e7" width="100%" alt="Tech stack: Go, PHP, TypeScript, JavaScript, Python, SQL · PL/pgSQL, HTML/CSS, Shell, PostgreSQL, ArangoDB, MySQL, NoSQL, Linux Server, Google Cloud, Alibaba Cloud, Supabase, Heroku, REST API, Beego, Laravel, CodeIgniter, WordPress, Tailwind, Bootstrap, FlutterFlow, Git, Postman, Claude Code, Cursor"></picture>
+  <picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Qomaindo/Qomaindo/main/assets/stack-light.svg?v=b551c7ed"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Qomaindo/Qomaindo/main/assets/stack.svg?v=fe7b2c7a"><img src="https://raw.githubusercontent.com/Qomaindo/Qomaindo/main/assets/stack.svg?v=fe7b2c7a" width="100%" alt="Tech stack: Go, PHP, TypeScript, JavaScript, Python, SQL · PL/pgSQL, HTML/CSS, Shell, PostgreSQL, ArangoDB, MySQL, NoSQL, Linux Server, Google Cloud, Alibaba Cloud, Supabase, Heroku, REST API, Beego, Laravel, CodeIgniter, WordPress, Tailwind, Bootstrap, FlutterFlow, Git, Postman, Claude Code, Cursor"></picture>
 </p>
 
 <p>
